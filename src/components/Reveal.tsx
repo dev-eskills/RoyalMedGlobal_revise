@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 type RevealProps = {
   /** Element or component to render (div, ul, li, article, dl, Link…). */
   as?: React.ElementType;
-  /** Entrance style: slide up (default), slide from left, or zoom. */
-  variant?: "up" | "left" | "zoom";
+  /** Entrance style: slide up (default), slide from left, zoom, or rise (up + slight scale). */
+  variant?: "up" | "left" | "zoom" | "rise";
   /** Stagger delay in ms. */
   delay?: number;
   className?: string;

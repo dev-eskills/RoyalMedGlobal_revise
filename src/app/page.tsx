@@ -72,22 +72,22 @@ export default function HomePage() {
       <Hero />
 
       {/* ---------------- CAREER PATHS ---------------- */}
-      <section className="section bg-surface">
+      <section className="section bg-surface" id="career-paths">
         <div className="container-x">
           <SectionHeading eyebrow="Career paths" title="Select your future goal." text="Discover partner universities based on the course you want to study." />
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {courses.map((c, i) => {
               const count = universities.filter((u) => u.courses.some((x) => x.course === c.slug)).length;
               return (
-                <Reveal key={c.slug} delay={i * 60} className="h-full"><Link
+                <Reveal key={c.slug} variant="rise" delay={150 + i * 70} className="h-full"><Link
                   href={`/courses/${c.slug}`}
-                  className="group card card-hover flex h-full flex-col items-center px-4 py-8 text-center"
+                  className="career-tile group card card-hover flex h-full flex-col items-center px-4 py-8 text-center"
                 >
-                  <span className="text-primary transition duration-300 group-hover:scale-110 group-hover:text-accent">
+                  <span className="career-icon -m-3 rounded-2xl p-3 text-primary">
                     <CourseIcon name={c.icon} className="size-10" />
                   </span>
                   <span className="mt-4 text-sm font-bold text-primary">{c.shortName}</span>
-                  <span className="mt-1 text-[11px] text-muted">{count} {count === 1 ? "university" : "universities"}</span>
+                  <span className="career-meta mt-1 text-[11px] text-muted">{count} {count === 1 ? "university" : "universities"}</span>
                 </Link></Reveal>
               );
             })}

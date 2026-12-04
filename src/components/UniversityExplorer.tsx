@@ -28,6 +28,7 @@ export default function UniversityExplorer() {
   const country = params.get("country") ?? "";
   const course = params.get("course") ?? "";
   const fee = params.get("fee") ?? "";
+  const nmc = params.get("nmc") === "1";
 
   function setParam(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
@@ -42,6 +43,7 @@ export default function UniversityExplorer() {
       .filter((u) => !needle || `${u.name} ${u.shortName} ${u.city}`.toLowerCase().includes(needle))
       .filter((u) => !country || u.country === country)
       .filter((u) => !course || u.courses.some((c) => c.course === course))
+      .filter((u) => !nmc || (!u.placeholder && u.badges.some((b) => /NMC/i.test(b))))
       .filter((u) => {
         if (!fee) return true;
         const f = startingFee(u);
@@ -50,9 +52,9 @@ export default function UniversityExplorer() {
         return f !== null && f >= min && f <= max;
       })
       .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || Number(!!a.placeholder) - Number(!!b.placeholder));
-  }, [q, country, course, fee]);
+  }, [q, country, course, fee, nmc]);
 
-  const hasFilters = q || country || course || fee;
+  const hasFilters = q || country || course || fee || nmc;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
@@ -95,6 +97,10 @@ export default function UniversityExplorer() {
               ))}
             </div>
           </fieldset>
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-primary hover:bg-surface">
+            <input type="checkbox" checked={nmc} onChange={(e) => setParam("nmc", e.target.checked ? "1" : "")} className="accent-accent" />
+            NMC-compliant (verified) only
+          </label>
           {hasFilters && (
             <button
               type="button"

@@ -327,7 +327,7 @@ export default function Dropdown({
     mounted &&
     createPortal(
       sheet ? (
-        <div className="fixed inset-0 z-[1000]" onKeyDown={onPanelKey}>
+        <div className="fixed inset-0 z-[1000]" onKeyDown={onPanelKey} data-dropdown-panel="">
           <div
             aria-hidden
             onClick={() => closePanel(false)}
@@ -357,6 +357,7 @@ export default function Dropdown({
       ) : (
         <div
           ref={panelRef}
+          data-dropdown-panel=""
           onKeyDown={onPanelKey}
           style={pos ? { top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width } : { top: -9999, left: 0, width: 280 }}
           className={cn(

@@ -467,6 +467,18 @@ export const photos = {
     license: "Unsplash License",
     licenseUrl: "https://unsplash.com/license",
   },
+  "hero-doctor-stethoscope": {
+    src: "/images/photos/hero-doctor-stethoscope.webp",
+    width: 1920,
+    height: 1080,
+    alt: "Smiling doctor with a stethoscope",
+    blurDataURL: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkAA4BaJYwC7ADPmUYU/qHgAP7s4SOxlB7v590XO55gWo6S92Hc+M1bBO507XuTOJVATAtJafVwcN/EZdC4o9S/8LQIEq719VbnAs2QAA==",
+    source: "https://unsplash.com/photos/a-smiling-doctor-with-glasses-and-stethoscope-stands-arms-crossed-XqMo4OlBnh0",
+    author: "Vitaly Gariev",
+    authorUrl: "https://unsplash.com/@silverkblack",
+    license: "Unsplash License",
+    licenseUrl: "https://unsplash.com/license",
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
