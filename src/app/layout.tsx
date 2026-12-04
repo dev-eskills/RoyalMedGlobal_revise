@@ -53,14 +53,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={dmSans.variable}>
+    <html lang="en-IN" className={dmSans.variable} suppressHydrationWarning>
       <head>
         {/* Without JavaScript, scroll-reveal content is shown immediately */}
         <noscript>
           <style>{"[data-reveal],.jt-node,.jt-pill{opacity:1!important;transform:none!important}.jt-progress{stroke-dashoffset:0!important}"}</style>
         </noscript>
       </head>
-      <body className="min-h-dvh font-sans">
+      <body className="min-h-dvh font-sans" suppressHydrationWarning>
         <LeadModalProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
             Skip to content
