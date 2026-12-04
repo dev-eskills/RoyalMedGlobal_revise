@@ -99,7 +99,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- WHY CHOOSE ---------------- */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-[#0A1F7A] to-accent py-16 text-white md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-[#16235E] py-16 text-white md:py-24">
         <svg className="absolute inset-x-0 top-6 w-full text-white/15" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden>
           <path d="M0 50 C 240 0, 480 80, 720 40 S 1200 0, 1440 45" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" />
           <path d="M0 60 C 300 20, 520 90, 760 50 S 1180 10, 1440 60" stroke="currentColor" strokeWidth="1" />
@@ -114,9 +114,9 @@ export default function HomePage() {
           sizes="100vw"
           placeholder="blur"
           blurDataURL={whyBg.blurDataURL}
-          className="object-cover opacity-[0.12] mix-blend-luminosity"
+          className="object-cover opacity-[0.08] mix-blend-luminosity"
         />
-        <div className="absolute -bottom-40 -left-40 size-96 rounded-full bg-accent/40 blur-3xl" aria-hidden />
+        <div className="absolute -bottom-40 -left-40 size-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
         <div className="container-x relative">
           <SectionHeading
             light
@@ -129,7 +129,7 @@ export default function HomePage() {
             {stats.map((s, i) => {
               const Icon = statIcons[i];
               return (
-                <Reveal delay={i * 80} key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/10">
+                <Reveal delay={i * 80} key={s.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.08]">
                   <span className="mx-auto grid size-10 place-items-center rounded-xl bg-white/10 text-gold"><Icon className="size-5" aria-hidden /></span>
                   <dd className="mt-3 text-3xl font-bold text-gold"><Counter value={s.value} suffix={s.suffix} /></dd>
                   <dt className="mt-1 text-xs text-white/70">{s.label}</dt>
@@ -141,7 +141,7 @@ export default function HomePage() {
             {whyChoose.map((w, i) => {
               const Icon = whyIcons[w.icon];
               return (
-                <Reveal delay={(i % 3) * 80} key={w.title} className="flex gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:bg-white/10">
+                <Reveal delay={(i % 3) * 80} key={w.title} className="flex gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 backdrop-blur transition hover:bg-white/[0.08]">
                   <Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
                   <div>
                     <h3 className="text-sm font-bold">{w.title}</h3>
