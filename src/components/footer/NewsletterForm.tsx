@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
+import { submitLead } from "@/lib/submitLead";
 import { toast } from "../Toaster";
 
 /** "NMC updates & admission alerts" sign-up. Posts to /api/lead with type "newsletter". */
@@ -17,13 +18,7 @@ export default function NewsletterForm() {
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, type: "newsletter", page: window.location.pathname }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error || "Something went wrong. Please try again.");
+      await submitLead({ ...data, type: "newsletter", page: window.location.pathname });
       setStatus("done");
       toast("You're subscribed. We'll email NMC updates and admission alerts.");
     } catch (err) {

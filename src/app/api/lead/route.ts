@@ -37,19 +37,21 @@ const NewsletterSchema = z.object({
   company: z.string().max(0).optional(), // honeypot: must stay empty
 });
 
-async function forward(payload: Record<string, unknown>) {
-  const key = process.env.WEB3FORMS_KEY;
+function buildForwardResponse(subject: string, payload: Record<string, unknown>) {
+  const key = (process.env.WEB3FORMS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "").trim();
   if (!key) {
     console.log("[lead] WEB3FORMS_KEY not set, logged only:", JSON.stringify(payload));
-    return;
+    return NextResponse.json({ ok: true });
   }
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ access_key: key, from_name: "Royal Med Global website", ...payload }),
+  return NextResponse.json({
+    ok: true,
+    web3forms: {
+      access_key: key,
+      subject,
+      from_name: "Royal Med Global website",
+      ...payload,
+    },
   });
-  const json = (await res.json().catch(() => ({}))) as { success?: boolean };
-  if (!res.ok || !json.success) throw new Error(`Web3Forms responded ${res.status}`);
 }
 
 // Simple in-memory rate limit: 5 submissions per IP per 10 minutes.
@@ -86,13 +88,11 @@ export async function POST(req: Request) {
       if (sub.error.issues.some((i) => i.path[0] === "company")) return NextResponse.json({ ok: true });
       return NextResponse.json({ ok: false, error: sub.error.issues[0]?.message ?? "Please check the form." }, { status: 422 });
     }
-    try {
-      await forward({ subject: "Newsletter sign-up: NMC updates & admission alerts", type: "newsletter", email: sub.data.email, page: sub.data.page });
-      return NextResponse.json({ ok: true });
-    } catch (err) {
-      console.error("[lead] newsletter forwarding failed", err);
-      return NextResponse.json({ ok: false, error: "We couldn't save your email. Please try again later." }, { status: 502 });
-    }
+    return buildForwardResponse("Newsletter sign-up: NMC updates & admission alerts", {
+      type: "newsletter",
+      email: sub.data.email,
+      page: sub.data.page,
+    });
   }
 
   const parsed = LeadSchema.safeParse(body);
@@ -105,29 +105,5 @@ export async function POST(req: Request) {
   const { company: _hp, consent: _c, ...lead } = parsed.data;
   void _hp;
   void _c;
-  const key = process.env.WEB3FORMS_KEY;
-
-  if (!key) {
-    console.log("[lead] WEB3FORMS_KEY not set, lead logged only:", JSON.stringify(lead));
-    return NextResponse.json({ ok: true });
-  }
-
-  try {
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: key,
-        subject: `New lead: ${lead.name} (${lead.source || "website"})`,
-        from_name: "Royal Med Global website",
-        ...lead,
-      }),
-    });
-    const json = (await res.json().catch(() => ({}))) as { success?: boolean };
-    if (!res.ok || !json.success) throw new Error(`Web3Forms responded ${res.status}`);
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error("[lead] forwarding failed", err, JSON.stringify(lead));
-    return NextResponse.json({ ok: false, error: "We couldn't send your details. Please call or WhatsApp us." }, { status: 502 });
-  }
+  return buildForwardResponse(`New lead: ${lead.name} (${lead.source || "website"})`, lead);
 }

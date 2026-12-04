@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { Loader2, Send } from "lucide-react";
 import { primaryPhone } from "@/data/site";
 import { cn } from "@/lib/format";
+import { submitLead } from "@/lib/submitLead";
 import Dropdown from "./Dropdown";
 import { countryOptions, courseOptions } from "./selectOptions";
 import { toast } from "./Toaster";
@@ -44,13 +45,7 @@ export default function LeadForm({
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, context, source, page: window.location.pathname }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error || "Something went wrong. Please try again.");
+      await submitLead({ ...data, context, source, page: window.location.pathname });
       setStatus("done");
       toast("Thank you! A counsellor will contact you shortly.");
     } catch (err) {
