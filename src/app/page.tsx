@@ -7,17 +7,12 @@ import {
   BadgeCheck,
   Calculator,
   CheckCircle2,
-  FileCheck,
   Globe2,
   Landmark,
-  ListChecks,
   MapPin,
-  MessagesSquare,
   Phone,
-  Plane,
   PlaneLanding,
   Receipt,
-  Search,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -27,8 +22,9 @@ import { universities, universitiesInCountry } from "@/data/universities";
 import { countries } from "@/data/countries";
 import { blogs } from "@/data/blogs";
 import { homeFaqs } from "@/data/faqs";
-import { journeySteps, whyChoose } from "@/data/services";
+import { whyChoose } from "@/data/services";
 import Hero from "@/components/Hero";
+import JourneyTimeline from "@/components/JourneyTimeline";
 import Counter from "@/components/Counter";
 import Slider from "@/components/Slider";
 import ServicesTabs from "@/components/ServicesTabs";
@@ -54,15 +50,6 @@ const whyIcons = {
 const whyBg = photo("hero-doctors-hallway");
 
 const statIcons = [Users, Award, Landmark, Globe2];
-const journeyIcons = [Search, ListChecks, MessagesSquare, FileCheck, Plane, MapPin];
-const journeyTints = [
-  "from-indigo-50 to-blue-50/40",
-  "from-violet-50 to-purple-50/40",
-  "from-amber-50 to-orange-50/40",
-  "from-emerald-50 to-teal-50/40",
-  "from-rose-50 to-pink-50/40",
-  "from-sky-50 to-indigo-50/40",
-];
 
 export default function HomePage() {
   const featured = [...universities].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
@@ -112,7 +99,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- WHY CHOOSE ---------------- */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-[#0A1F7A] to-accent py-16 text-white md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-[#16235E] py-16 text-white md:py-24">
         <svg className="absolute inset-x-0 top-6 w-full text-white/15" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none" aria-hidden>
           <path d="M0 50 C 240 0, 480 80, 720 40 S 1200 0, 1440 45" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" />
           <path d="M0 60 C 300 20, 520 90, 760 50 S 1180 10, 1440 60" stroke="currentColor" strokeWidth="1" />
@@ -127,9 +114,9 @@ export default function HomePage() {
           sizes="100vw"
           placeholder="blur"
           blurDataURL={whyBg.blurDataURL}
-          className="object-cover opacity-[0.12] mix-blend-luminosity"
+          className="object-cover opacity-[0.08] mix-blend-luminosity"
         />
-        <div className="absolute -bottom-40 -left-40 size-96 rounded-full bg-accent/40 blur-3xl" aria-hidden />
+        <div className="absolute -bottom-40 -left-40 size-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
         <div className="container-x relative">
           <SectionHeading
             light
@@ -142,7 +129,7 @@ export default function HomePage() {
             {stats.map((s, i) => {
               const Icon = statIcons[i];
               return (
-                <Reveal delay={i * 80} key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/10">
+                <Reveal delay={i * 80} key={s.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.08]">
                   <span className="mx-auto grid size-10 place-items-center rounded-xl bg-white/10 text-gold"><Icon className="size-5" aria-hidden /></span>
                   <dd className="mt-3 text-3xl font-bold text-gold"><Counter value={s.value} suffix={s.suffix} /></dd>
                   <dt className="mt-1 text-xs text-white/70">{s.label}</dt>
@@ -154,7 +141,7 @@ export default function HomePage() {
             {whyChoose.map((w, i) => {
               const Icon = whyIcons[w.icon];
               return (
-                <Reveal delay={(i % 3) * 80} key={w.title} className="flex gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:bg-white/10">
+                <Reveal delay={(i % 3) * 80} key={w.title} className="flex gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 backdrop-blur transition hover:bg-white/[0.08]">
                   <Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
                   <div>
                     <h3 className="text-sm font-bold">{w.title}</h3>
@@ -183,36 +170,13 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- HOW IT WORKS ---------------- */}
-      <section className="section bg-surface pt-0 md:pt-0">
-        <div className="container-x">
+      <section id="journey" className="section relative overflow-hidden bg-surface pt-0 md:pt-0">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(12_22_69/0.08)_1px,transparent_1.2px)] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)] [background-size:22px_22px]" aria-hidden />
+        <div className="pointer-events-none absolute top-1/3 -left-40 size-[420px] rounded-full bg-accent/10 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -right-32 bottom-10 size-[380px] rounded-full bg-gold/15 blur-3xl" aria-hidden />
+        <div className="container-x relative">
           <SectionHeading align="center" eyebrow="How it works" title={<>Your Journey with <em>Royal Med Global</em></>} text="Everything you need, covered step by step." />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {journeySteps.map((s, i) => {
-              const Icon = journeyIcons[i];
-              return (
-                <Reveal as="li" delay={(i % 3) * 80}
-                  key={s.title}
-                  className={`group relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br ${journeyTints[i]} p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift`}
-                >
-                  <span className="journey-line absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold to-accent" style={{ transitionDelay: `${0.25 + i * 0.15}s` }} aria-hidden />
-                  <span className="pointer-events-none absolute -top-3 right-3 text-[88px] leading-none font-extrabold text-primary/[0.05] transition group-hover:text-primary/10" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="grid size-11 place-items-center rounded-xl bg-gold/15 text-gold-dark">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="journey-step mt-4 inline-block rounded-full bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold text-gold-dark">Step {String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 text-lg font-bold text-primary">{s.title}</h3>
-                  <p className="mt-1.5 text-sm text-muted">{s.text}</p>
-                  {i === journeySteps.length - 1 && (
-                    <OpenLeadModalButton source="Journey" className="btn-gold mt-4 px-4 py-2 text-xs">
-                      Start Your Journey <ArrowRight className="size-3.5" aria-hidden />
-                    </OpenLeadModalButton>
-                  )}
-                </Reveal>
-              );
-            })}
-          </ol>
+          <JourneyTimeline />
         </div>
       </section>
 

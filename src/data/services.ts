@@ -104,12 +104,41 @@ export const services: Service[] = [
 ];
 
 export const journeySteps = [
-  { title: "Free counselling", text: "Talk to us about your NEET score, budget and goals." },
-  { title: "Shortlist", text: "Get a shortlist of NMC-compliant universities that fit." },
-  { title: "Apply", text: "Send documents; we file your application." },
-  { title: "Admission letter", text: "Receive your official letter and pay fees to the university." },
-  { title: "Visa & travel", text: "We handle the visa, flights and pre-departure briefing." },
-  { title: "Fly & begin", text: "Land, settle in with our team, and start your MBBS." },
+  {
+    title: "Free counselling",
+    text: "Talk to us about your NEET score, budget and goals.",
+    handles: ["NEET score & eligibility check", "Budget and country options", "Parents welcome on every call"],
+    next: "Same week",
+  },
+  {
+    title: "Shortlist",
+    text: "Get a shortlist of NMC-compliant universities that fit.",
+    handles: ["NMC FMGL 2021 compliance check", "Written six-year cost sheet", "Side-by-side university comparison"],
+    next: "~1–2 weeks",
+  },
+  {
+    title: "Apply",
+    text: "Send documents; we file your application.",
+    handles: ["Document checklist", "Application filing", "University follow-up"],
+    next: "~2–4 weeks",
+  },
+  {
+    title: "Admission letter",
+    text: "Receive your official letter and pay fees to the university.",
+    handles: ["Letter checked with you", "Fees paid to the university's account", "Official invoice and receipt"],
+    next: "~4–6 weeks",
+  },
+  {
+    title: "Visa & travel",
+    text: "We handle the visa, flights and pre-departure briefing.",
+    handles: ["Visa file and embassy appointment", "Flight and travel planning", "Pre-departure briefing"],
+    next: "Aug–Sep intake",
+  },
+  {
+    title: "Fly & begin",
+    text: "Land, settle in with our team, and start your MBBS.",
+    handles: ["Airport pickup", "Hostel check-in", "On-ground support"],
+  },
 ];
 
 export const whyChoose = [

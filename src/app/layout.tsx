@@ -57,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Without JavaScript, scroll-reveal content is shown immediately */}
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-reveal],.jt-node,.jt-pill{opacity:1!important;transform:none!important}.jt-progress{stroke-dashoffset:0!important}"}</style>
         </noscript>
       </head>
       <body className="min-h-dvh font-sans">
