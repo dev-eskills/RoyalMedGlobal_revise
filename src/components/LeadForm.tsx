@@ -95,7 +95,7 @@ export default function LeadForm({
       </div>
       <div className={compact ? "sm:col-span-2" : ""}>
         <label className="label" htmlFor={id("phone")}>Phone / WhatsApp *</label>
-        <input id={id("phone")} name="phone" required type="tel" inputMode="tel" pattern="[+0-9 ()\-]{10,18}" title="Enter a valid 10-digit mobile number" className="input" placeholder="+91 98765 43210" autoComplete="tel" />
+        <input id={id("phone")} name="phone" required type="tel" inputMode="tel" pattern="[+0-9 \(\)\-]{10,18}" title="Enter a valid 10-digit mobile number" className="input" placeholder="+91 98765 43210" autoComplete="tel" suppressHydrationWarning />
       </div>
       {!compact && (
         <div>
