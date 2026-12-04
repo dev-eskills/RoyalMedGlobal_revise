@@ -10,7 +10,7 @@ export default function Mascot() {
       type="button"
       onClick={() => open("Mascot")}
       aria-label="Hi, I'm Royal Med! Open free counselling"
-      className="group fixed right-3 bottom-28 z-50 flex flex-col items-end md:right-6 md:bottom-6"
+      className="group fixed right-6 bottom-6 z-50 hidden flex-col items-end md:flex"
     >
       <span className="mr-2 mb-1 hidden rounded-2xl rounded-br-sm bg-primary px-3 py-1.5 sm:block text-[11px] font-semibold text-white shadow-lift transition group-hover:bg-accent">
         Hi, I&apos;m Royal Med!

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Check, Heart, Home, Phone, Search, Share2, Stethoscope } from "lucide-react";
+import { Check, Headset, Heart, Phone, Search, Share2 } from "lucide-react";
 import { primaryPhone, site, whatsappLink } from "@/data/site";
 import { useWishlist } from "@/lib/wishlist";
 import { cn } from "@/lib/format";
@@ -61,18 +61,20 @@ export default function FloatingActions() {
   const { open } = useLeadModal();
   const { list } = useWishlist();
 
-  const tabs = [
-    { href: "/", label: "Home", Icon: Home, active: pathname === "/" },
-    { href: "/courses", label: "Courses", Icon: Stethoscope, active: pathname.startsWith("/courses") },
-    null,
+  // Mobile bar: the floating stack and mascot are hidden under 768px, so Call and
+  // WhatsApp live here instead and nothing floats over forms or CTAs.
+  const tabs: ({ href: string; label: string; Icon: React.ComponentType<{ className?: string }>; active?: boolean; badge?: number; external?: boolean } | null)[] = [
     { href: "/universities", label: "Explore", Icon: Search, active: pathname.startsWith("/universities") },
+    { href: `tel:${primaryPhone.tel}`, label: "Call", Icon: Phone, external: true },
+    null,
+    { href: waHref, label: "WhatsApp", Icon: WhatsAppIcon, external: true },
     { href: "/wishlist", label: "Wishlist", Icon: Heart, active: pathname === "/wishlist", badge: list.length },
   ];
 
   return (
     <>
       {/* Left floating stack: share, call, WhatsApp */}
-      <div className="fixed bottom-28 left-4 z-50 flex flex-col gap-3 md:bottom-6 md:left-5">
+      <div className="fixed bottom-6 left-5 z-50 hidden flex-col gap-3 md:flex">
         <ShareButton />
         <a
           href={`tel:${primaryPhone.tel}`}
@@ -116,12 +118,25 @@ export default function FloatingActions() {
               className="-mt-8 flex flex-col items-center gap-1 text-[11px] font-semibold text-primary"
             >
               <span className="grid size-14 place-items-center rounded-full bg-gold text-primary shadow-gold ring-4 ring-white">
-                <Phone className="size-6" aria-hidden />
+                <Headset className="size-6" aria-hidden />
               </span>
               Counsel
             </button>
           ) : (
-            <Link key={t.href} href={t.href} className="flex flex-col items-center gap-1 text-[11px] font-medium" aria-current={t.active ? "page" : undefined}>
+            t.external ? (
+              <a
+                key={t.label}
+                href={t.href}
+                {...(t.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="flex min-h-12 flex-col items-center gap-1 text-[11px] font-medium"
+              >
+                <span className={cn("grid h-9 w-11 place-items-center rounded-xl transition", t.label === "WhatsApp" ? "text-[#1da851]" : "text-primary")}>
+                  <t.Icon className="size-5" aria-hidden />
+                </span>
+                <span className="text-muted">{t.label}</span>
+              </a>
+            ) : (
+            <Link key={t.href} href={t.href} className="flex min-h-12 flex-col items-center gap-1 text-[11px] font-medium" aria-current={t.active ? "page" : undefined}>
               <span className={cn("relative grid h-9 w-11 place-items-center rounded-xl transition", t.active ? "bg-surface-2 text-primary" : "text-muted")}>
                 <t.Icon className="size-5" aria-hidden />
                 {!!t.badge && (
@@ -130,6 +145,7 @@ export default function FloatingActions() {
               </span>
               <span className={t.active ? "text-primary" : "text-muted"}>{t.label}</span>
             </Link>
+            )
           ),
         )}
       </nav>
