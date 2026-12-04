@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Royal Med Global theme tokens */
+  --color-primary: #0c1645; /* navy: text, dark sections, primary buttons */
+  --color-primary-2: #16215e; /* slightly lighter navy for hovers */
+  --color-accent: #001da5; /* brand blue: accents, links, search button */
+  --color-gold: #f9bd24; /* CTAs with navy text, highlights, step numbers */
+  --color-gold-dark: #e0a50f;
+  --color-muted: #6c7693; /* body/secondary text */
+  --color-surface: #f6f7f9; /* light section background */
+  --color-surface-2: #f0f1f5; /* alternate light background */
+  --color-line: #e6e8ef;
+  --color-wa: #25d366;
+
+  --shadow-soft: 0 1px 2px rgb(12 22 69 / 0.04), 0 4px 16px -4px rgb(12 22 69 / 0.08);
+  --shadow-lift: 0 2px 6px rgb(12 22 69 / 0.06), 0 18px 40px -12px rgb(12 22 69 / 0.22);
+  --shadow-gold: 0 10px 24px -10px rgb(249 189 36 / 0.8);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-pop-in: pop-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 3.5s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes text-shimmer {
+    to { background-position: 200% center; }
+  }
+  @keyframes tick-draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white text-primary antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-12 md:py-20;
+  }
+  /* Navy filled (primary) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:shadow-lift active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Gold CTA with navy text */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-primary shadow-gold transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-dark active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/15 bg-white px-5 py-3 text-sm font-semibold text-primary transition-all duration-200 hover:border-primary hover:bg-surface active:scale-[0.97];
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-primary transition-all duration-200 hover:bg-surface-2 active:scale-[0.97];
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10 active:scale-[0.97];
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+  .card-hover {
+    @apply transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-accent/25 hover:shadow-[0_0_0_4px_rgb(0_29_165/0.06),0_22px_44px_-14px_rgb(12_22_69/0.3)];
+  }
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.14em] text-gold uppercase;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-primary placeholder:text-muted/70 transition duration-200 focus:border-accent focus:shadow-[0_0_0_4px_rgb(0_29_165/0.1),0_8px_20px_-10px_rgb(0_29_165/0.45)] focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold text-primary/75 transition duration-200;
+  }
+  /* Label lifts and turns blue while its field has focus */
+  :where(div, fieldset):focus-within > .label {
+    @apply -translate-y-px text-accent;
+  }
+  .prose-rmg {
+    @apply text-[15px] leading-relaxed text-muted sm:text-base;
+  }
+  .prose-rmg h2 {
+    @apply mt-10 mb-3 text-2xl font-bold text-primary;
+  }
+  .prose-rmg h3 {
+    @apply mt-6 mb-2 text-lg font-bold text-primary;
+  }
+  .prose-rmg p {
+    @apply mb-4;
+  }
+  .prose-rmg ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-gold;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .table-rmg {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .table-rmg th {
+    @apply bg-surface-2 px-4 py-3 font-semibold text-primary;
+  }
+  .table-rmg td {
+    @apply border-t border-line px-4 py-3 text-muted;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#5EE7F0] via-[#8FB8FF] to-[#C084FC] bg-clip-text text-transparent;
+  }
+  /* Slow shimmer across the gradient word (hero) */
+  .text-shimmer {
+    background-image: linear-gradient(90deg, #5ee7f0, #8fb8ff, #c084fc, #8fb8ff, #5ee7f0);
+    background-size: 200% auto;
+    animation: text-shimmer 7s linear infinite;
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx). The server HTML and first client render are
+   identical; data-shown is added later from React state. <noscript> in layout.tsx and
+   prefers-reduced-motion below keep content visible. */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.6s ease-out;
+}
+[data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+}
+[data-reveal="left"]:not([data-shown]) {
+  transform: translateX(-24px);
+}
+[data-reveal="zoom"]:not([data-shown]) {
+  transform: scale(0.95);
+}
+
+/* Shine sweep across the primary (navy/blue) and gold buttons */
+.btn-primary,
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-primary::after,
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.btn-primary:hover::after,
+.btn-gold:hover::after {
+  transform: translateX(120%);
+}
+
+/* Arrow icons nudge right on hover */
+svg.lucide-arrow-right {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:is(a, button, .group):hover svg.lucide-arrow-right {
+  transform: translateX(4px);
+}
+
+/* Card images zoom gently inside their frame */
+.card-hover img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+.card-hover:hover img {
+  transform: scale(1.07);
+}
+
+/* Journey steps: connecting line draws in, step label pops */
+.journey-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+}
+[data-shown] .journey-line {
+  transform: scaleX(1);
+}
+.journey-step {
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.3) 0.45s,
+    opacity 0.3s ease-out 0.45s;
+}
+[data-shown] .journey-step {
+  transform: none;
+  opacity: 1;
+}
+
+/* Floating-button tooltips slide in on hover (desktop) */
+.fab-tip {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+.group:hover > .fab-tip,
+.group:focus-visible > .fab-tip {
+  opacity: 1;
+  transform: none;
+}
+
+/* Success tick: circle pops, check draws */
+.tick-circle {
+  animation: pop-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.3) both;
+}
+.tick-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: tick-draw 0.45s ease-out 0.3s forwards;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .journey-line,
+  .journey-step {
+    transform: none;
+    opacity: 1;
+  }
+  .tick-path {
+    stroke-dashoffset: 0;
+  }
+  .btn-primary::after,
+  .btn-gold::after {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
